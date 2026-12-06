@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARKABA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;background-image:url('bg.jpg');background-repeat:repeat;background-size:300px}
+header{position:sticky;top:0;background:rgba(0,0,0,.9);padding:14px;text-align:center;border-bottom:1px solid #333;z-index:10}
+.logo{font-size:28px;font-weight:900;letter-spacing:4px}
+.container{max-width:480px;margin:auto;padding:16px;padding-bottom:80px}
+h1{font-size:22px;margin:10px 0}
+.top-row{display:flex;justify-content:space-between;color:#ccc;font-size:13px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#0a0a0a;border:1px solid #222;border-radius:14px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:240px;object-fit:cover;background:#111}
+.card-info{padding:10px;text-align:center}
+.card-info b{font-size:13px}
+.old{color:#888;text-decoration:line-through;font-size:12px}
+.new{font-weight:900}
+.save{display:inline-block;background:#ffe600;color:#000;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;margin-top:6px}
+#productPage{display:none}
+.back-btn{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;margin-bottom:10px}
+.slider{position:relative;border-radius:16px;overflow:hidden;border:2px solid #8B0000;background:#111}
+.slider img{width:100%;height:420px;object-fit:cover;display:block}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:#c00;color:#fff;border:2px solid #fff;width:50px;height:50px;border-radius:50%;font-size:22px;cursor:pointer;z-index:2}
+.arrow.left{left:10px}.arrow.right{right:10px}
+.arrow small{display:block;font-size:9px}
+.view-label{text-align:center;padding:10px;font-weight:800;background:rgba(0,0,0,.7)}
+.price{margin:14px 0}.new-price{font-size:26px;font-weight:900}
+.sizes{display:flex;gap:10px}.size-btn{flex:1;padding:13px;background:#111;border:1.5px solid #555;border-radius:12px;color:#fff;font-weight:800;cursor:pointer}
+.size-btn.active{background:#c00;border-color:#c00}
+.cta{width:100%;padding:16px;background:#c00;color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:900;margin:16px 0;cursor:pointer}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin:6px 0;font-size:15px}
+label{font-size:14px;color:#ccc}
+.rev-box{background:#111;border:1px solid #333;border-radius:15px;padding:15px;margin-top:15px}
+</style>
+</head>
+<body>
+<header><div class="logo">KARKABA</div></header>
+
+<div class="container" id="homePage">
+<h1>ALL PRODUCTS</h1>
+<div class="top-row"><span>Filter and sort</span><span>3 products</span></div>
+<div class="grid">
+<div class="card" onclick="openProduct(0)"><img src="what-front.jpg"><div class="card-info"><b>WHAT? / I SEE YOU HOODIE</b><br><span class="old">LE 1,079.00</span> <span class="new">LE 879.00</span><br><span class="save">Save LE 200.00</span></div></div>
+<div class="card" onclick="openProduct(1)"><img src="urban-front.jpg"><div class="card-info"><b>URBAN VISION / STRENGTH HOODIE</b><br><span class="old">LE 1,079.00</span> <span class="new">LE 879.00</span><br><span class="save">Save LE 200.00</span></div></div>
+<div class="card" onclick="openProduct(2)"><img src="astro-front.jpg"><div class="card-info"><b>ASTRONAUT HOODIE</b><br><span class="old">LE 1,079.00</span> <span class="new">LE 879.00</span><br><span class="save">Save LE 200.00</span></div></div>
+</div>
+</div>
+
+<div class="container" id="productPage">
+<button class="back-btn" onclick="goHome()">← Back</button>
+<div class="slider">
+<button class="arrow left" onclick="showSide(0)">‹<small>FRONT</small></button>
+<img id="pImg" src="what-front.jpg">
+<button class="arrow right" onclick="showSide(1)">›<small>BACK</small></button>
+<div class="view-label" id="viewLabel">FRONT</div>
+</div>
+<h1 id="pName">WHAT? / I SEE YOU HOODIE</h1>
+<div class="price"><span class="old">LE 1,079.00</span> <span class="new-price">LE 879.00</span></div>
+<h3>Size</h3>
+<div class="sizes">
+<button class="size-btn" onclick="selectSize(this)">M</button>
+<button class="size-btn active" onclick="selectSize(this)">L</button>
+<button class="size-btn" onclick="selectSize(this)">XL</button>
+</div>
+<button class="cta" onclick="buyNow()">BUY NOW</button>
+<label>Address</label><input type="text" id="address" placeholder="Enter full address">
+<label>Phone Number</label><input type="tel" id="phone" placeholder="01xxxxxxxxx">
+
+<div style="margin-top:25px;text-align:center">
+<h2>Customer Reviews</h2>
+<p style="color:#aaa;font-size:13px;margin:5px 0 15px">Your opinion matters. Share your KARKABA experience.</p>
+<div class="rev-box"><div style="font-size:20px;color:#FFC107" id="avgStars">☆☆☆☆☆</div><div style="font-size:13px;color:#aaa" id="avgText">0 reviews</div></div>
+<div class="rev-box"><h3>Write a Review</h3>
+<p style="font-size:13px;margin:12px 0 5px">Your name</p><input id="revName" placeholder="Enter your name">
+<p style="font-size:13px;margin:12px 0 5px">Your rating</p><div id="stars" style="font-size:28px;cursor:pointer">☆☆☆☆☆</div>
+<p style="font-size:13px;margin:12px 0 5px">Your review</p><textarea id="revText" placeholder="Tell us what you think..."></textarea>
+<button onclick="submitReview()" style="width:100%;padding:14px;border-radius:10px;background:#fff;color:#000;font-weight:bold;margin-top:12px;border:none;cursor:pointer">SUBMIT REVIEW</button>
+</div>
+<p id="revList" style="text-align:center;color:#aaa;font-size:13px;margin-top:15px">No reviews yet. Be the first to leave a review!</p>
+</div>
+</div>
+
+<script>
+let products=[
+{name:"WHAT? / I SEE YOU HOODIE",front:"what-front.jpg",back:"what-back.jpg"},
+{name:"URBAN VISION / STRENGTH HOODIE",front:"urban-front.jpg",back:"urban-back.jpg"},
+{name:"ASTRONAUT HOODIE",front:"astro-front.jpg",back:"astro-back.jpg"}];
+let currentProduct=0,currentSide=0,currentSize="L",rating=0;
+let WA_NUMBER="201125183531";
+function openProduct(i){currentProduct=i;currentSide=0;document.getElementById('homePage').style.display='none';document.getElementById('productPage').style.display='block';document.getElementById('pName').innerText=products[i].name;updateImage();window.scrollTo({top:0});}
+function goHome(){document.getElementById('productPage').style.display='none';document.getElementById('homePage').style.display='block';}
+function showSide(s){currentSide=s;updateImage();}
+function updateImage(){document.getElementById('pImg').src=currentSide===0?products[currentProduct].front:products[currentProduct].back;document.getElementById('viewLabel').innerText=currentSide===0?"FRONT":"BACK";}
+function selectSize(el){document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');currentSize=el.innerText;}
+function buyNow(){let addr=document.getElementById('address').value.trim();let phone=document.getElementById('phone').value.trim();if(!addr||!phone){alert("Please enter address and phone first");return;}let side=currentSide===0?"FRONT":"BACK";let msg="New Order from KARKABA\n\nProduct: "+products[currentProduct].name+"\nSize: "+currentSize+"\nPrice: 879 LE\nAddress: "+addr+"\nPhone: "+phone;window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");}
+document.getElementById('stars').onclick=function(e){rating=Math.ceil(e.offsetX/30);if(rating>5)rating=5;if(rating<1)rating=1;this.innerText='★'.repeat(rating)+'☆'.repeat(5-rating);this.style.color='#FFC107';}
+function submitReview(){let n=document.getElementById('revName').value;let t=document.getElementById('revText').value;if(!n||!t){alert('Please enter name and review');return;}document.getElementById('revList').innerHTML='<b style="color:#fff">'+n+' - '+'★'.repeat(rating)+'</b><br>'+t;document.getElementById('avgStars').innerText='★'.repeat(rating)+'☆'.repeat(5-rating);document.getElementById('avgText').innerText='1 review';alert('Thank you! Your review was submitted');}
+</script>
+</body>
+</html>
